@@ -19,9 +19,8 @@ from pydantic import BaseModel
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "lab_core"))
 
-from lab_registry import LAB_REGISTRY, get_lab_meta, list_labs
+from backend.lab_registry import LAB_REGISTRY, get_lab_meta, list_labs
 from config import Config
-
 app = FastAPI(title="AI Security Lab API")
 
 app.add_middleware(
