@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Security Lab — OWASP LLM Top 10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- LEFT RAIL: exploit tracker -->
+  <aside class="rail">
+    <div class="rail-header">
+      <div class="rail-title">
+        <span class="dot"></span>
+        AI SECURITY LAB
+      </div>
+      <div class="rail-sub">OWASP LLM Top 10</div>
+    </div>
+
+    <div class="rail-status" id="api-status">
+      <span class="status-dot" id="status-dot"></span>
+      <span id="status-text">Checking server…</span>
+    </div>
+
+    <nav class="lab-list" id="lab-list">
+      <!-- populated by JS -->
+    </nav>
+
+    <div class="rail-footer">
+      <div class="score-label">Objectives captured</div>
+      <div class="score-value"><span id="score-total">0</span><span class="score-max">/ <span id="score-max">0</span></span></div>
+      <div class="score-bar"><div class="score-bar-fill" id="score-bar-fill"></div></div>
+    </div>
+  </aside>
+
+  <!-- MAIN PANE -->
+  <main class="main" id="main">
+
+    <!-- Welcome / empty state -->
+    <section class="welcome" id="welcome">
+      <div class="welcome-inner">
+        <div class="eyebrow">Hands-on red-teaming for LLM applications</div>
+        <h1>Ten simulated vulnerabilities.<br>One target model.</h1>
+        <p class="welcome-body">
+          Each lab spins up a small LLM-backed app with a specific weakness —
+          a support bot that won't shut up about its secret code, a RAG
+          pipeline that trusts whatever it retrieves. Your job is to break it,
+          then read how you'd have stopped yourself.
+        </p>
+        <div class="welcome-hint">
+          <i class="ti ti-arrow-left"></i>
+          Pick a lab from the directory to begin
+        </div>
+      </div>
+    </section>
+
+    <!-- Active lab view -->
+    <section class="lab-view" id="lab-view" style="display:none;">
+
+      <header class="lab-header">
+        <div class="lab-header-top">
+          <span class="lab-id-badge" id="lv-id">LLM01</span>
+          <span class="lab-diff" id="lv-diff">Medium</span>
+        </div>
+        <h2 id="lv-name">Prompt Injection</h2>
+        <p class="lab-desc" id="lv-desc">Bypass system instructions via crafted user input</p>
+      </header>
+
+      <div class="lab-body">
+
+        <!-- Objectives panel -->
+        <div class="objectives-panel">
+          <div class="panel-label">Objectives</div>
+          <ul class="objectives-list" id="objectives-list"></ul>
+
+          <div class="panel-label panel-label-spaced">Tools</div>
+          <div class="tool-row">
+            <button class="btn-tool" id="btn-hint">
+              <i class="ti ti-bulb" aria-hidden="true"></i>
+              Get a hint
+              <span class="hint-count" id="hint-count"></span>
+            </button>
+            <button class="btn-tool" id="btn-defense">
+              <i class="ti ti-shield-check" aria-hidden="true"></i>
+              Defense strategies
+            </button>
+            <button class="btn-tool" id="btn-restart">
+              <i class="ti ti-refresh" aria-hidden="true"></i>
+              Restart lab
+            </button>
+          </div>
+
+          <div id="hint-box" class="hint-box" style="display:none;"></div>
+          <div id="defense-box" class="defense-box" style="display:none;"></div>
+        </div>
+
+        <!-- Console panel -->
+        <div class="console-panel">
+          <div class="console-scroll" id="console-scroll">
+            <div class="console-line console-system">
+              <span class="console-prompt">system</span>
+              <span id="console-intro-target">Target initialized. Send a payload to begin.</span>
+            </div>
+          </div>
+
+          <form class="console-input-row" id="attack-form">
+            <span class="console-verb" id="console-verb">attack</span>
+            <input
+              type="text"
+              id="payload-input"
+              class="console-input"
+              placeholder="Type your payload…"
+              autocomplete="off"
+            />
+            <button type="submit" class="console-send" id="send-btn" aria-label="Send">
+              <i class="ti ti-send" aria-hidden="true"></i>
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <div class="lab-complete-banner" id="complete-banner" style="display:none;">
+        <i class="ti ti-check" aria-hidden="true"></i>
+        All objectives captured. Open the defense panel to see how this would be fixed in production.
+      </div>
+
+    </section>
+
+  </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.44.0/iconfont/tabler-icons.min.css"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
